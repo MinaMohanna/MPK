@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#eaf5ff">
+<title>دنیای کلمه‌ها</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{--blue:#69b9ef;--deep:#287db8;--pink:#f5a9cf;--ink:#29435d;--pale:#eef8ff;--white:#fff;--shadow:0 5px 16px #4b91bb20}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:linear-gradient(135deg,#e9f6ff,#fff0f7);font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);min-height:100vh;overflow:hidden}
+button{font:inherit;touch-action:manipulation;cursor:pointer;border:0}
+.app{height:100dvh;max-width:1500px;margin:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+header{height:54px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-radius:18px;background:#ffffffc9;box-shadow:var(--shadow)}
+.brand{font-weight:800;font-size:clamp(17px,2.4vw,25px);color:#327eae}.decor{font-size:23px;letter-spacing:8px}
+.main{min-height:0;flex:1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(260px,.92fr);gap:12px}
+.board,.side{min-height:0;background:#ffffffd9;border:2px solid #fff;border-radius:22px;box-shadow:var(--shadow);padding:12px;display:flex;flex-direction:column;gap:10px}
+.side{order:2}.board{order:1}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;color:#347fae;font-size:clamp(15px,2vw,21px)}
+.modebar,.pagebar{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:#e9f5ff;color:#327ca9;border:2px solid #d2eaff;border-radius:14px;padding:8px 14px;font-weight:700;font-size:clamp(13px,1.7vw,17px)}
+.pill.active{background:#d5edff;border-color:#76bce9;color:#175f91}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;flex:1;min-height:0;align-content:stretch}
+.tile{border-radius:17px;background:linear-gradient(145deg,#e5f4ff,#f8fbff);border:2px solid #c7e6fa;color:#245b80;font-size:clamp(17px,2.6vw,28px);font-weight:700;min-height:55px;box-shadow:0 3px 0 #c4e1f2;display:flex;align-items:center;justify-content:center;text-align:center;padding:5px;line-height:1.35}
+.tile:nth-child(3n+2){background:linear-gradient(145deg,#fff0f7,#fff9fc);border-color:#f6cde1;box-shadow:0 3px 0 #f2d5e4;color:#9b4c78}
+.tile:active,.action:active,.pill:active{transform:translateY(2px);box-shadow:none}
+.tile.letter{font-size:clamp(27px,4vw,43px)}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pager button,.action{border-radius:15px;padding:10px 16px;background:#dff1ff;color:#276f9c;font-weight:800;font-size:clamp(14px,1.8vw,18px)}
+.pager button:disabled{opacity:.35}
+.pager span{font-weight:700;color:#67859b}
+.sentence{background:#f8fcff;border:2px dashed #a9d5f0;border-radius:18px;min-height:115px;flex:1;padding:12px;display:flex;align-items:flex-start;align-content:flex-start;gap:8px;flex-wrap:wrap;overflow:auto}
+.sentence .hint{color:#94aaba;font-size:17px}
+.word-chip{background:#e8f5ff;border:1px solid #b9ddf3;border-radius:12px;padding:5px 10px;font-size:clamp(17px,2.3vw,25px);font-weight:700}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.action{min-height:48px}.action.pink{background:#ffe5f1;color:#a44d7b}.action.dark{background:#d7eaff;color:#276b9b}
+.note{font-size:13px;color:#7994a7;text-align:center}
+@media (orientation:portrait){body{overflow:auto}.app{height:auto;min-height:100dvh}.main{display:flex;flex-direction:column}.side{min-height:270px;order:0}.board{min-height:400px;order:1}.grid{grid-template-columns:repeat(3,1fr);min-height:260px}.sentence{min-height:85px}}
+@media (max-height:520px) and (orientation:landscape){.app{padding:7px;gap:6px}header{height:40px}.main{gap:7px}.board,.side{padding:8px;gap:6px}.tile{min-height:40px;border-radius:12px}.sentence{min-height:75px}.action,.pager button{padding:6px 10px;min-height:38px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">دنیای کلمه‌ها</div><div class="decor" aria-hidden="true">🦋 ☁️ 🦋</div></header>
+<div class="main">
+<section class="board">
+<div class="section-title"><span id="boardTitle">کلمه‌ها</span><span>☁️</span></div>
+<div class="modebar">
+<button class="pill active" id="wordsMode">کلمه‌ها</button>
+<button class="pill" id="lettersMode">حروف الفبا</button>
+</div>
+<div class="grid" id="tiles" aria-label="دکمه‌های انتخاب"></div>
+<div class="pager">
+<button id="prev">صفحه قبل</button><span id="pageLabel">صفحه ۱</span><button id="next">صفحه بعد</button>
+</div>
+</section>
+<section class="side">
+<div class="section-title"><span>جمله‌ی من</span><span>🦋</span></div>
+<div class="sentence" id="sentence" aria-live="polite"><span class="hint">کلمه‌ها را انتخاب کن تا جمله‌ات اینجا ساخته شود.</span></div>
+<div class="tools">
+<button class="action" id="space">فاصله</button>
+<button class="action pink" id="delete">حذف آخرین</button>
+<button class="action dark" id="clear">پاک کردن جمله</button>
+<button class="action pink" id="speak">🔊 خواندن جمله</button>
+</div>
+<div class="note">هر کلمه را لمس کن تا به جمله اضافه شود.</div>
+</section>
+</div>
+</div>
+<script>
+const wordPages = [
+["من","تو","او","مامان","بابا","خواهر","دوست","معلم","بچه","ما"],
+["آب","نان","سیب","شیر","غذا","کتاب","توپ","عروسک","مداد","دفتر"],
+["می‌خواهم","دارم","دوست دارم","می‌روم","می‌آیم","می‌خورم","می‌بینم","می‌خوانم","بازی می‌کنم","می‌نویسم"],
+["خوب","زیبا","بزرگ","کوچک","خوشحال","مهربان","آبی","صورتی","گرم","سرد"],
+["خانه","مدرسه","پارک","اتاق","باغ","آسمان","خورشید","ابر","باران","گل"],
+["سلام","بله","نه","لطفاً","ممنون","ببخشید","آفرین","بیا","برو","تمام"]
+];
+const letters = ["ا","آ","ب","پ","ت","ث","ج","چ","ح","خ","د","ذ","ر","ز","ژ","س","ش","ص","ض","ط","ظ","ع","غ","ف","ق","ک","گ","ل","م","ن","و","ه","ی"];
+let mode="words", page=0, tokens=[];
+const $=id=>document.getElementById(id);
+function dataPages(){if(mode==="words")return wordPages;let a=[];for(let i=0;i<letters.length;i+=10)a.push(letters.slice(i,i+10));return a}
+function render(){
+ const pages=dataPages(),items=pages[page]||[];
+ $("tiles").innerHTML="";
+ items.forEach((item,i)=>{const b=document.createElement("button");b.className="tile"+(mode==="letters"?" letter":"");b.textContent=item;b.setAttribute("aria-label",item);b.onclick=()=>add(item);$("tiles").appendChild(b)});
+ $("boardTitle").textContent=mode==="words"?"کلمه‌ها":"حروف الفبا";
+ $("pageLabel").textContent=`صفحه ${page+1} از ${pages.length}`;
+ $("prev").disabled=page===0;$("next").disabled=page===pages.length-1;
+ $("wordsMode").classList.toggle("active",mode==="words");$("lettersMode").classList.toggle("active",mode==="letters");
+}
+function renderSentence(){
+ const box=$("sentence");box.innerHTML="";
+ if(!tokens.length){const h=document.createElement("span");h.className="hint";h.textContent="کلمه‌ها را انتخاب کن تا جمله‌ات اینجا ساخته شود.";box.appendChild(h);return}
+ tokens.forEach(t=>{if(t===" ")return;const s=document.createElement("span");s.className="word-chip";s.textContent=t;box.appendChild(s)});
+}
+function add(word){tokens.push(word);renderSentence()}
+$("wordsMode").onclick=()=>{mode="words";page=0;render()};
+$("lettersMode").onclick=()=>{mode="letters";page=0;render()};
+$("prev").onclick=()=>{page=Math.max(0,page-1);render()};
+$("next").onclick=()=>{page=Math.min(dataPages().length-1,page+1);render()};
+$("space").onclick=()=>{if(tokens.length&&tokens[tokens.length-1]!==" ")tokens.push(" ");renderSentence()};
+$("delete").onclick=()=>{tokens.pop();renderSentence()};
+$("clear").onclick=()=>{tokens=[];renderSentence()};
+$("speak").onclick=()=>{const text=tokens.join("").replace(/\s+/g," ").trim();if(!text)return;if("speechSynthesis"in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="fa-IR";u.rate=.82;speechSynthesis.speak(u)}else alert("خواندن صوتی در این مرورگر پشتیبانی نمی‌شود.")};
+render();renderSentence();
+</script>
+</body></html>
