@@ -90,11 +90,16 @@ function render(){
  $("prev").disabled=page===0;$("next").disabled=page===pages.length-1;
  $("wordsMode").classList.toggle("active",mode==="words");$("lettersMode").classList.toggle("active",mode==="letters");
 }
+
 function renderSentence(){
- const box=$("sentence");box.innerHTML="";
- if(!tokens.length){const h=document.createElement("span");h.className="hint";h.textContent="کلمه‌ها را انتخاب کن تا جمله‌ات اینجا ساخته شود.";box.appendChild(h);return}
- tokens.forEach(t=>{if(t===" ")return;const s=document.createElement("span");s.className="word-chip";s.textContent=t;box.appendChild(s)});
+    const box = $("sentence");
+
+    box.textContent = tokens.join("");
+
+    box.style.direction = "rtl";
+    box.style.whiteSpace = "pre-wrap";
 }
+
 function add(word){tokens.push(word);renderSentence()}
 $("wordsMode").onclick=()=>{mode="words";page=0;render()};
 $("lettersMode").onclick=()=>{mode="letters";page=0;render()};
